@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SB Matanao – Legislative Tracking System</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f2ee;--card:#fff;--ink:#191919;--mute:#666;--line:#e0dfdc;--accent:#0a66c2;--acch:#004182;--onacc:#fff;--hov:#f3f2ef;
+--pend:#fff1d6;--pendt:#8a5a00;--ok:#dff5e6;--okt:#1b6b3a;--bad:#fde2e2;--badt:#a02525;--note:#eef0f3;--notet:#475069}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1b1f23;--ink:#ebebeb;--mute:#a5a5a5;--line:#38434f;--accent:#71b7fb;--acch:#a8d4ff;--onacc:#0b1a2b;--hov:#2b3138;
+--pend:#3a2f12;--pendt:#f0c66a;--ok:#123222;--okt:#77d59a;--bad:#3b1818;--badt:#f19090;--note:#2a3038;--notet:#b3bdd6}}
+:root[data-theme="dark"]{--bg:#000;--card:#1b1f23;--ink:#ebebeb;--mute:#a5a5a5;--line:#38434f;--accent:#71b7fb;--acch:#a8d4ff;--onacc:#0b1a2b;--hov:#2b3138;
+--pend:#3a2f12;--pendt:#f0c66a;--ok:#123222;--okt:#77d59a;--bad:#3b1818;--badt:#f19090;--note:#2a3038;--notet:#b3bdd6}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+.nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:10}
+.navi{max-width:1128px;margin:0 auto;padding:6px 12px;display:flex;align-items:center;gap:10px}
+.logo{background:var(--accent);color:var(--onacc);font-weight:800;border-radius:4px;width:34px;height:34px;display:grid;place-items:center;flex:none}
+.search{display:flex;align-items:center;gap:6px;background:var(--hov);border-radius:4px;padding:0 10px;flex:0 1 280px;min-width:0}
+.search input{border:0;background:transparent;padding:8px 0;width:100%;outline:0}
+.grow{flex:1}
+.tab-wrap{position:relative}
+.tab{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 10px;font-weight:600;color:var(--mute);white-space:nowrap}.tab.on{border-bottom-color:var(--accent);color:var(--ink)}
+.menu{display:none;position:absolute;top:100%;left:0;width:320px;max-width:92vw;max-height:78vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.2);padding:6px 0}
+.menu.on{display:block}
+.menu button{display:flex;justify-content:space-between;width:100%;border:0;background:none;border-radius:0;padding:7px 16px;text-align:left;color:var(--ink)}
+.menu button:hover,.li:hover{background:var(--hov)}
+.menu .mh{font-weight:700;color:var(--accent);padding-top:12px;border-top:1px solid var(--line);margin-top:6px}
+.menu .mi{padding-left:26px}.menu .mi.on{font-weight:700}.menu .top{font-weight:700}
+i{font-style:normal;color:var(--mute);font-size:12px}
+.layout{max-width:1128px;margin:0 auto;padding:22px 12px;display:grid;grid-template-columns:225px minmax(0,1fr) 300px;gap:24px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.prof{text-align:center;padding-bottom:12px}.ban{height:56px;background:linear-gradient(120deg,#0a66c2,#378fe9 60%,#c99a2e)}
+.avl{width:64px;height:64px;border-radius:50%;background:var(--accent);color:var(--onacc);font-weight:800;font-size:22px;display:grid;place-items:center;border:2px solid var(--card);margin:-32px auto 8px}
+.prof h3{margin:0;font-size:16px;padding:0 10px}.prof p{margin:2px 0 10px;color:var(--mute);font-size:12.5px}
+.sr{display:flex;justify-content:space-between;padding:5px 14px;font-size:12.5px;color:var(--mute)}.sr b{color:var(--accent)}
+.sync{display:block;padding:10px 14px;font-size:12.5px;color:var(--mute)}
+.comp{padding:12px}.comp .row{display:flex;gap:8px;align-items:center}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;background:#5d7186}
+.av.g0{background:#0a66c2}.av.g1{background:#057642}.av.g2{background:#b24020}.av.me{background:var(--accent);color:var(--onacc)}
+.fake{flex:1;text-align:left;border:1px solid var(--line);border-radius:999px;padding:13px 16px;color:var(--mute);background:var(--card);font-weight:600}
+.fake:hover{background:var(--hov)}
+.row2{display:flex;gap:6px;margin-top:8px}.row2 button{border:0;background:none;font-weight:600;color:var(--mute);border-radius:6px;padding:8px 12px}.row2 button:hover{background:var(--hov)}
+.fl{padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fl select{width:auto;flex:0 1 190px;border-radius:6px}
+.post .ph{display:flex;gap:10px;padding:12px 14px 6px;align-items:flex-start}
+.pm{flex:1;min-width:0}.pt{font-weight:600;font-size:15px}.ps{color:var(--mute);font-size:12.5px}
+.pb{padding:4px 14px 8px;font-size:14px;overflow-wrap:anywhere}
+.pa{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);padding:2px 6px}
+.pa button{flex:1;border:0;background:none;border-radius:6px;font-weight:600;color:var(--mute);padding:10px 4px}
+.pa button:hover{background:var(--hov)}.pa .dng{color:var(--badt)}
+.box h4{margin:0;padding:12px 14px 6px;font-size:15px}
+.li{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;border-radius:0;padding:6px 14px}.li.on{background:var(--hov)}
+.rc{padding:6px 14px 8px;border-top:1px solid var(--line)}
+.empty{padding:34px;text-align:center;color:var(--mute)}
+.lnk{border:0;background:none;color:var(--accent);font-weight:600;padding:0}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-weight:600}
+button.pri,.cta{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
+.cta:hover,button.pri:hover{background:var(--acch)}.cta{border-radius:999px;white-space:nowrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;flex:none}
+.p-pend{background:var(--pend);color:var(--pendt)}.p-ok{background:var(--ok);color:var(--okt)}
+.p-bad{background:var(--bad);color:var(--badt)}.p-note{background:var(--note);color:var(--notet)}
+.mute{color:var(--mute);font-size:12.5px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;z-index:30}
+.ov.on{display:flex}
+.modal{background:var(--card);border-radius:8px;width:100%;max-width:680px;padding:18px;border:1px solid var(--line)}
+.modal h2{margin:0 0 12px;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .full{grid-column:1/-1}
+label{font-size:12.5px;color:var(--mute);display:block;margin-bottom:3px}
+.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.hist{margin:6px 0 0;list-style:none;border-left:2px solid var(--line);margin-left:14px;padding-left:0}.hist li{padding:2px 0 8px 12px;font-size:13px}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;display:none;z-index:40}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px}
+.card h4{margin:0 0 6px;font-size:13.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card .grid{grid-template-columns:repeat(3,1fr)}.card .grid .full{grid-column:1/-1}
+.drop{border:2px dashed var(--line);border-radius:8px;padding:14px;margin:10px 0}
+.ch{padding:12px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ch h3{margin:0;font-size:18px;flex:1;min-width:140px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line)}
+.dow{padding:6px;text-align:center;font-size:12px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line)}
+.day{min-height:96px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px;cursor:pointer;overflow:hidden}
+.day:nth-child(7n){border-right:0}.day:hover{background:var(--hov)}.day.oth{opacity:.45}
+.dn{font-size:12px;color:var(--mute);display:inline-block;padding:1px 6px;border-radius:99px}.tod .dn{background:var(--accent);color:var(--onacc);font-weight:700}
+.ev{color:#fff;font-size:11px;border-radius:3px;padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.more{font-size:11px;color:var(--mute);padding:1px 4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:500}.chip.off{opacity:.4}
+.ag{display:flex;gap:12px;padding:10px 14px;border-top:1px solid var(--line);cursor:pointer}.ag:hover,.rc[data-ev]:hover{background:var(--hov)}
+.agd{width:44px;text-align:center;flex:none}.agd b{display:block;font-size:20px}.agd span{font-size:11px;color:var(--mute);text-transform:uppercase}
+.rc[data-ev]{cursor:pointer}
+@media(max-width:700px){.day{min-height:64px}.ev{font-size:0;height:6px;padding:0}.tab{padding:8px 6px}}
+@media(max-width:1000px){.layout{grid-template-columns:225px minmax(0,1fr)}.right{grid-column:1/-1}}
+@media(max-width:700px){.layout{grid-template-columns:1fr;padding:12px 8px}.left{display:none}.grid,.card .grid{grid-template-columns:1fr}.search{flex:1}.logo{display:none}.menu{position:fixed;left:8px;right:8px;top:52px;width:auto;max-width:none}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head><body>
+<nav class="nav"><div class="navi">
+  <div class="logo">SB</div>
+  <div class="search">🔍<input type="search" id="q" placeholder="Search records"></div>
+  <div class="tab-wrap"><button class="tab" id="navBtn">📁 <span id="navLbl">Documents</span> ▾</button><div class="menu" id="menu"></div></div>
+  <button class="tab" id="calBtn">📅 Calendar</button>
+  <span class="grow"></span>
+  <button class="cta" id="add">+ New</button>
+</div></nav>
+<div class="layout">
+  <aside class="left">
+    <div class="box prof"><div class="ban"></div><div class="avl">SB</div><h3>Sangguniang Bayan of Matanao</h3><p>Davao del Sur, Philippines</p><div id="stats"></div></div>
+    <div class="box"><span class="sync" id="sync">Loading…</span></div>
+  </aside>
+  <main>
+   <div id="calView" style="display:none">
+    <div class="box"><div class="ch"><h3 id="calTitle"></h3><button id="cPrev">‹</button><button id="cToday">Today</button><button id="cNext">›</button><button class="cta" id="cAdd">+ Add Schedule</button><button id="cClose" title="Close calendar" aria-label="Close calendar" style="width:34px;height:34px;padding:0;font-size:16px">✕</button></div>
+      <div class="ch" style="padding-top:0" id="calLegend"></div><div class="cal" id="calGrid"></div></div>
+    <div class="box"><h4>Agenda this month</h4><div id="calAgenda"></div></div>
+   </div>
+   <div id="docsView">
+    <div class="box comp"><div class="row"><div class="av me">SB</div><button class="fake" id="add2">Add a legislative record…</button></div>
+      <div class="row2"><button id="aiBtn" style="display:none">✨ AI Import</button><button id="exp" style="display:none">⬇ Export CSV</button></div></div>
+    <div class="box fl"><select id="fStatus"></select><select id="fYear"></select><span id="crumb"></span></div>
+    <div id="rows"></div>
+    <div class="box empty" id="empty" style="display:none">No records found. Add one or use AI Import.</div>
+   </div>
+  </main>
+  <aside class="right">
+    <div class="box"><h4>Upcoming schedule</h4><div id="upc" style="padding-bottom:6px"></div></div>
+    <div class="box"><h4>Browse by status</h4><div id="stList" style="padding-bottom:8px"></div></div>
+    <div class="box"><h4>Recent activity</h4><div id="recent"></div></div>
+  </aside>
+</div>
+<div class="ov" id="ov"><div class="modal">
+  <h2 id="mt">New Record</h2>
+  <div class="grid">
+    <div><label>Measure type *</label><select id="fType"></select></div>
+    <div><label>Measure No.</label><input id="fNo" placeholder="e.g. Ordinance No. 2026-012"></div>
+    <div class="full"><label>Title / Subject *</label><textarea id="fTitle" rows="2"></textarea></div>
+    <div><label>Author / Sponsor / Sender</label><input id="fAuth"></div>
+    <div><label>Committee name</label><input id="fCom" list="coms" placeholder="Committee on…"><datalist id="coms">
+      <option>Committee on Rules and Ethics</option><option>Committee on Appropriations and Ways and Means</option><option>Committee on Health and Sanitation</option><option>Committee on Agriculture</option><option>Committee on Education</option><option>Committee on Public Works and Infrastructure</option><option>Committee on Peace and Order</option><option>Committee on Social Services</option><option>Committee on Laws and Legal Matters</option><option>Committee on Environment</option>
+    </datalist></div>
+    <div><label>Date started / filed</label><input type="date" id="fRec"></div>
+    <div><label>Session / meeting date</label><input type="date" id="fSes"></div>
+    <div><label>Status</label><select id="fSt"></select></div>
+    <div><label>Date of this action</label><input type="date" id="fAct"></div>
+    <div class="full"><label>Action note (saved to history)</label><input id="fNote" placeholder="e.g. Referred to Committee on Health"></div>
+    <div class="full"><label>Remarks</label><textarea id="fRem" rows="2"></textarea></div>
+  </div>
+  <ul class="hist" id="hist"></ul>
+  <div class="foot"><button id="cancel">Cancel</button><button class="pri" id="save">Save</button></div>
+</div></div>
+<div class="ov" id="ov2"><div class="modal" style="max-width:880px">
+  <h2>✨ AI Import &amp; Sort</h2>
+  <p class="mute" style="margin:0">Upload PDFs, Word files, scans/photos, or text files. Claude reads each one, decides which document type it is, and fills in the details. The original file is attached to each record. Review everything before adding it to the tracker.</p>
+  <div class="drop"><input type="file" id="files" multiple accept=".pdf,.docx,.txt,.md,.csv,image/*" style="border:0;padding:0"></div>
+  <div id="aiList"></div>
+  <div class="foot"><button id="aiClose">Close</button><button id="aiRun" class="pri">Analyze files</button><button id="aiAdd" class="pri" style="display:none">Add selected to tracker</button></div>
+</div></div>
+<div class="ov" id="ov3"><div class="modal">
+  <h2 id="et">Add Schedule</h2>
+  <div class="grid">
+    <div class="full"><label>What (title) *</label><input id="eTitle" placeholder="e.g. Regular Session, Site inspection, Barangay visit"></div>
+    <div><label>Category</label><select id="eCat"></select></div>
+    <div><label>Date *</label><input type="date" id="eDate"></div>
+    <div><label>Start time</label><input type="time" id="eStart"></div>
+    <div><label>End time</label><input type="time" id="eEnd"></div>
+    <div class="full"><label>Where (venue / place to visit)</label><input id="eVenue" placeholder="e.g. SB Session Hall, Municipal Hall of Matanao"></div>
+    <div class="full"><label>Agenda / notes</label><textarea id="eNotes" rows="3"></textarea></div>
+    <div class="full"><label>Related record (optional)</label><select id="eRec"></select></div>
+  </div>
+  <div class="foot"><button id="eDel" class="dng" style="display:none;margin-right:auto;color:var(--badt)">Delete</button><button id="eCancel">Cancel</button><button class="pri" id="eSave">Save</button></div>
+</div></div>
+<div class="ov" id="ov4"><div class="modal" style="max-width:460px">
+  <h2>⏸ Halt this measure</h2>
+  <div class="grid"><div class="full"><label>Reason for halting</label><input id="hReason" placeholder="e.g. Deferred for further study, awaiting committee report"></div>
+  <div class="full"><label>Date halted</label><input type="date" id="hDate"></div></div>
+  <div class="foot"><button id="hCancel">Cancel</button><button class="pri" id="hOk">Halt measure</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TYPES=["Ordinance","Resolution","Quasi-Judicial Matter","Barangay Ordinance","Barangay Resolution","Committee Report","Draft Ordinance","Draft Resolution","Proposed Ordinance","Proposed Resolution","SP Resolution","Executive Order","Endorsement","Journal of Proceedings","Letter","Memorandum","Minutes","Office Order","Privilege Speech"];
+const STATUS=[["Received","pend"],["Referred to Committee","pend"],["Committee Hearing","pend"],["Committee Report Submitted","pend"],["First Reading","pend"],["Second Reading","pend"],["Third Reading","pend"],["For Mayor's Action","pend"],["Forwarded to SP for Review","pend"],["Approved / Enacted","ok"],["Adopted / Signed","ok"],["Disapproved / Vetoed","bad"],["Returned / Withdrawn","bad"],["Noted / Filed","note"],["Archived","note"]];
+const GROUPS={"Local Legislative Measures":["Ordinance","Resolution","Proposed Ordinance","Proposed Resolution","Draft Ordinance","Draft Resolution","Barangay Ordinance","Barangay Resolution","SP Resolution","Quasi-Judicial Matter"],"Sangguniang Proceedings":["Journal of Proceedings","Minutes","Committee Report","Privilege Speech"],"Communications & Executive Issuances":["Executive Order","Office Order","Memorandum","Endorsement","Letter"]};
+const GKEYS=Object.keys(GROUPS),gOf=t=>GKEYS.findIndex(g=>GROUPS[g].includes(t));
+const openH=new Set();
+const SCLS=Object.fromEntries(STATUS);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const fmt=d=>d?new Date(d+"T00:00:00").toLocaleDateString("en-PH",{year:"numeric",month:"short",day:"numeric"}):"—";
+let items=[],col=null,editing=null,typeFilter="",grp="",delArm=null,dl=null,sampleFn=null,assetsFn=null,queue=[];
+
+/* storage: shared database when available, else this browser only */
+function loadLocal(){try{return JSON.parse(localStorage.getItem("sbm_items")||"[]")}catch(e){return[]}}
+function saveLocal(){try{localStorage.setItem("sbm_items",JSON.stringify(items))}catch(e){}}
+async function persist(rec){
+  if(col){ const {id,...data}=rec; if(id) await col.doc(id).set(data); else await col.add(data); }
+  else{ if(rec.id) items=items.map(x=>x.id===rec.id?rec:x); else items.push({...rec,id:"l"+Date.now()}); saveLocal(); render(); }
+}
+async function remove(id){
+  const rx=items.find(i=>i.id===id); if(rx&&rx.fileId&&assetsFn){try{await assetsFn.delete(rx.fileId)}catch(e){}}
+  if(col) await col.doc(id).delete(); else{items=items.filter(x=>x.id!==id);saveLocal();render();}
+}
+async function init(){
+  items=loadLocal();events=loadEv(); $("sync").textContent="Local browser storage"; render();
+  try{
+    if(window.claude){
+      const db=await claude.use("db");
+      if(db){ col=db.collection("measures");ecol=db.collection("events");ecol.onSnapshot(s=>{events=s.docs.map(d=>({id:d.id,...d.data()}));renderCal();},e=>{ecol=null;events=loadEv();renderCal();});
+        col.onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));$("sync").textContent="● Shared database (live)";render();},
+          e=>{col=null;items=loadLocal();$("sync").textContent="Local browser storage";render();});
+      }
+      const as=await claude.use("assets"); if(as)assetsFn=as;
+      const sm=await claude.use("sample"); if(sm){sampleFn=sm;$("aiBtn").style.display="";}
+      const d=await claude.use("downloads"); if(d){dl=d;$("exp").style.display="";}
+    }
+  }catch(e){}
+}
+
+function filtered(){
+  const q=$("q").value.trim().toLowerCase(),st=$("fStatus").value,yr=$("fYear").value;
+  return items.filter(x=>(!typeFilter||x.type===typeFilter)&&(!grp||GROUPS[grp].includes(x.type))&&(!st||(st==="__hold"?x.halted:x.status===st))&&(!yr||(x.dateReceived||"").startsWith(yr))&&
+    (!q||[x.number,x.title,x.author,x.committee,x.remarks].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>(b.dateReceived||"").localeCompare(a.dateReceived||""));
+}
+function render(){
+  const yrs=[...new Set(items.map(x=>(x.dateReceived||"").slice(0,4)).filter(Boolean))].sort().reverse();
+  const cs=$("fStatus").value,cy=$("fYear").value;
+  $("fStatus").innerHTML='<option value="">All statuses</option><option value="__hold" '+(cs==="__hold"?"selected":"")+'>⏸ On hold</option>'+STATUS.map(s=>`<option ${s[0]===cs?"selected":""}>${esc(s[0])}</option>`).join("");
+  $("fYear").innerHTML='<option value="">All years</option>'+yrs.map(y=>`<option ${y===cy?"selected":""}>${y}</option>`).join("");
+  const pend=items.filter(x=>SCLS[x.status]==="pend"&&!x.halted).length, ok=items.filter(x=>SCLS[x.status]==="ok").length;
+  $("stats").innerHTML=[["Total records",items.length],["In process",pend],["Approved / adopted",ok],["On hold",items.filter(x=>x.halted).length]].map(s=>`<div class="sr"><span>${s[0]}</span><b>${s[1]}</b></div>`).join("");
+  const cnt=t=>items.filter(x=>x.type===t).length;
+  $("menu").innerHTML=`<button class="mi top" data-g="" data-t="">All documents<i>${items.length}</i></button>`+GKEYS.map(g=>`<div class="mg"><button class="mh" data-g="${esc(g)}" data-t="">${esc(g)}<i>${GROUPS[g].reduce((n,t)=>n+cnt(t),0)}</i></button>${GROUPS[g].map(t=>`<button class="mi ${typeFilter===t?"on":""}" data-g="" data-t="${esc(t)}">${esc(t)}<i>${cnt(t)}</i></button>`).join("")}</div>`).join("");
+  $("navLbl").textContent=typeFilter||grp||"Documents";
+  $("crumb").innerHTML=(typeFilter||grp)?`<span class="pill p-note">${esc(typeFilter||grp)}</span> <button class="lnk" id="clr">Clear</button>`:"";
+  $("stList").innerHTML=STATUS.filter(s=>items.some(x=>x.status===s[0])).map(s=>`<button class="li ${cs===s[0]?"on":""}" data-s="${esc(s[0])}"><span class="pill p-${s[1]}">${esc(s[0])}</span><i>${items.filter(x=>x.status===s[0]).length}</i></button>`).join("")||'<div class="mute">No records yet.</div>';
+  const ev=[];items.forEach(x=>(x.history||[]).forEach(h=>ev.push({...h,t:x.title,ty:x.type})));ev.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  $("recent").innerHTML=ev.slice(0,5).map(h=>`<div class="rc"><b>${esc(h.status)}</b><div class="mute">${esc(h.ty)}: ${esc(h.t.slice(0,60))}<br>${fmt(h.date)}</div></div>`).join("")||'<div class="mute">Nothing yet.</div>';
+  const list=filtered();
+  renderCal();$("empty").style.display=list.length?"none":"block";
+  const ini=t=>t.split(/[\s-]+/).filter(w=>w.toLowerCase()!=="of").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+  $("rows").innerHTML=list.map(x=>`<article class="box post">
+    <div class="ph"><div class="av g${gOf(x.type)}">${esc(ini(x.type))}</div>
+      <div class="pm"><div class="pt">${esc(x.title)}</div><div class="ps">Measure type: <b>${esc(x.type)}</b> · Measure No.: <b>${esc(x.number||"—")}</b></div>
+      <div class="ps">Committee: <b>${esc(x.committee||"—")}</b></div>
+      <div class="ps">Started / filed: <b>${fmt(x.dateReceived)}</b>${x.sessionDate?" · Session "+fmt(x.sessionDate):""}${x.author?" · "+esc(x.author):""}</div></div>
+      <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">${x.halted?'<span class="pill p-bad">⏸ On hold</span>':""}<span class="pill p-${SCLS[x.status]||"note"}">${esc(x.status)}</span></div></div>
+    ${x.halted?`<div class="pb" style="color:var(--badt)">⏸ On hold since ${fmt(x.haltDate)}${x.haltReason?" — "+esc(x.haltReason):""}</div>`:""}
+    ${x.remarks?`<div class="pb">${esc(x.remarks)}</div>`:""}${x.fileId?`<div class="pb"><a href="/_blob/${esc(x.fileId)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">📎 ${esc(x.fileName||x.sourceFile||"Attached file")}</a></div>`:x.sourceFile?`<div class="pb mute">📎 ${esc(x.sourceFile)}</div>`:""}
+    ${openH.has(x.id)?`<ul class="hist pb">${(x.history||[]).slice().reverse().map(h=>`<li><b>${esc(h.status)}</b> · ${fmt(h.date)}${h.note?`<div class="mute">${esc(h.note)}</div>`:""}</li>`).join("")||"<li class='mute'>No history.</li>"}</ul>`:""}
+    <div class="pa"><button data-e="${esc(x.id)}">✎ Edit</button><button data-h="${esc(x.id)}">🕘 History (${(x.history||[]).length})</button>${x.halted?`<button data-ct="${esc(x.id)}" style="color:var(--okt)">▶ Continue</button>`:`<button data-hl="${esc(x.id)}">⏸ Halt</button>`}<button class="dng" data-d="${esc(x.id)}">${delArm===x.id?"Sure? Click again":"🗑 Delete"}</button></div></article>`).join("");
+}
+
+function openForm(id){
+  editing=id?items.find(x=>x.id===id):null; const x=editing||{};
+  $("mt").textContent=editing?"Edit Record":"New Record";
+  $("fType").innerHTML=TYPES.map(t=>`<option ${t===(x.type||typeFilter)?"selected":""}>${esc(t)}</option>`).join("");
+  $("fSt").innerHTML=STATUS.map(s=>`<option ${s[0]===(x.status||"Received")?"selected":""}>${esc(s[0])}</option>`).join("");
+  $("fNo").value=x.number||"";$("fTitle").value=x.title||"";$("fAuth").value=x.author||"";$("fCom").value=x.committee||"";
+  $("fRec").value=x.dateReceived||today();$("fSes").value=x.sessionDate||"";$("fAct").value=today();$("fNote").value="";$("fRem").value=x.remarks||"";
+  $("hist").innerHTML=(x.history||[]).slice().reverse().map(h=>`<li><b>${esc(h.status)}</b> · ${fmt(h.date)}${h.note?`<div class="mute">${esc(h.note)}</div>`:""}</li>`).join("");
+  $("ov").classList.add("on");
+}
+async function save(){
+  const title=$("fTitle").value.trim(); if(!title){toast("Please enter a title / subject.");return;}
+  const status=$("fSt").value, hist=(editing&&editing.history)||[], note=$("fNote").value.trim();
+  const changed=!editing||editing.status!==status||note;
+  const rec={id:editing?editing.id:null,type:$("fType").value,number:$("fNo").value.trim(),title,author:$("fAuth").value.trim(),
+    committee:$("fCom").value.trim(),dateReceived:$("fRec").value,sessionDate:$("fSes").value,status,remarks:$("fRem").value.trim(),sourceFile:editing?editing.sourceFile||"":"",fileId:editing?editing.fileId||"":"",fileName:editing?editing.fileName||"":"",halted:!!(editing&&editing.halted),haltReason:editing?editing.haltReason||"":"",haltDate:editing?editing.haltDate||"":"",statusBeforeHalt:editing?editing.statusBeforeHalt||"":"",
+    history:changed?[...hist,{date:$("fAct").value||today(),status,note}]:hist};
+  try{await persist(rec);$("ov").classList.remove("on");toast("Saved.");}
+  catch(e){toast("Could not save: "+((e&&e.message)||"no permission to edit."));}
+}
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2800);}
+
+$("add").onclick=$("add2").onclick=()=>openForm();$("cancel").onclick=()=>$("ov").classList.remove("on");$("save").onclick=save;
+["q","fStatus","fYear"].forEach(i=>$(i).addEventListener("input",render));
+$("rows").onclick=async e=>{
+  const ed=e.target.closest("[data-e]"),de=e.target.closest("[data-d]"),hh=e.target.closest("[data-h]");
+  if(ed)openForm(ed.dataset.e);
+  const hl=e.target.closest("[data-hl]"),ct=e.target.closest("[data-ct]");if(hl)askHalt(hl.dataset.hl);if(ct)doContinue(ct.dataset.ct);
+  if(hh){const id=hh.dataset.h;openH.has(id)?openH.delete(id):openH.add(id);render();}
+  if(de){const id=de.dataset.d; if(delArm===id){delArm=null;try{await remove(id);toast("Deleted.")}catch(x){toast("Could not delete.")}} else{delArm=id;render();setTimeout(()=>{if(delArm===id){delArm=null;render();}},3000);}}
+};
+$("navBtn").onclick=e=>{e.stopPropagation();$("menu").classList.toggle("on");};
+document.addEventListener("click",e=>{if(!e.target.closest("#menu"))$("menu").classList.remove("on");});
+$("menu").onclick=e=>{const b=e.target.closest("button");if(!b)return;grp=b.dataset.g;typeFilter=b.dataset.t;$("menu").classList.remove("on");setView("docs");render();};
+$("crumb").onclick=e=>{if(e.target.id==="clr"){grp="";typeFilter="";render();}};
+$("stList").onclick=e=>{const b=e.target.closest("[data-s]");if(b){$("fStatus").value=$("fStatus").value===b.dataset.s?"":b.dataset.s;render();}};
+$("exp").onclick=async()=>{
+  const h=["Measure Type","Measure No.","Title","Author","Committee Name","Date Started/Filed","Session Date","Status","On Hold","Remarks"];
+  const c=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const csv="\ufeff"+[h,...filtered().map(x=>[x.type,x.number,x.title,x.author,x.committee,x.dateReceived,x.sessionDate,x.status,x.halted?"Yes":"",x.remarks])].map(r=>r.map(c).join(",")).join("\r\n");
+  try{await dl.save({filename:"sb-matanao-records.csv",data:csv});}catch(e){toast("Export was cancelled or unavailable.");}
+};
+
+/* ---------- AI import ---------- */
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+async function extract(f){
+  const ext=f.name.split(".").pop().toLowerCase(); let text="",images=[];
+  if(f.type.startsWith("image/")) images=[f];
+  else if(ext==="pdf"){
+    if(!window.pdfjsLib) throw new Error("PDF reader not available. Upload the pages as images instead.");
+    const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+    for(let i=1;i<=Math.min(pdf.numPages,12);i++){const c=await(await pdf.getPage(i)).getTextContent();text+=c.items.map(t=>t.str).join(" ")+"\n";}
+    if(text.trim().length<80){ text="";
+      for(let i=1;i<=Math.min(pdf.numPages,3);i++){const pg=await pdf.getPage(i),vp=pg.getViewport({scale:1.6}),cv=document.createElement("canvas");
+        cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
+        images.push(await new Promise(r=>cv.toBlob(r,"image/png")));}
+    }
+  }
+  else if(ext==="docx"){ if(!window.mammoth) throw new Error("Word reader not available."); text=(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value; }
+  else if(["txt","md","csv"].includes(ext)) text=await f.text();
+  else throw new Error("Unsupported file type (.doc files: save as .docx or PDF).");
+  return {text:text.slice(0,14000),images};
+}
+const PROMPT=name=>`You are the records clerk of the Sangguniang Bayan (SB) of Matanao, Davao del Sur, Philippines. Classify the document into EXACTLY ONE of these types: ${TYPES.join("; ")}.
+Guidance: Ordinance/Resolution = already enacted or adopted by the SB Matanao (has an "Ordinance No."/"Resolution No.", "Be it enacted/resolved"). Proposed Ordinance/Resolution = filed by a member, awaiting action. Draft Ordinance/Resolution = unfinished working draft. Barangay Ordinance/Resolution = issued by a Sangguniang Barangay and submitted to the SB for review. SP Resolution = issued by the Sangguniang Panlalawigan (province). Executive Order = issued by the Municipal Mayor. Office Order = administrative order of an office. Memorandum = memo or memorandum circular. Endorsement/Indorsement = forwarding a matter to another office. Letter = correspondence, request, invitation. Committee Report = report and recommendation of an SB committee. Minutes = minutes of a session or meeting. Journal of Proceedings = official journal of an SB session. Privilege Speech = speech delivered by an SB member. Quasi-Judicial Matter = administrative complaint or case, hearing, petition for SB decision.
+File name: ${name}
+Return ONLY a JSON object, no markdown: {"type":"<one type above>","confidence":"high|medium|low","number":"document number or ''","title":"short title or subject","author":"author, sponsor or sender or ''","committee":"committee or ''","dateReceived":"YYYY-MM-DD date on the document or ''","sessionDate":"YYYY-MM-DD or ''","status":"best fit from: ${STATUS.map(s=>s[0]).join("; ")}","halted":true or false (true only if the document says the measure is deferred, tabled, suspended, on hold or returned for further study),"haltReason":"reason if halted else empty","summary":"one sentence summary"}`;
+async function analyze(q){
+  q.state="reading";renderAI();
+  try{
+    const {text,images}=await extract(q.file);
+    if(!text.trim()&&!images.length) throw new Error("No readable content found.");
+    const opts={cache:false,modelTier:"default"};
+    if(images.length){const lim=await sampleFn.limits(); if(!lim.images) throw new Error("Image reading isn't available here."); opts.images=images.slice(0,lim.images.maxCount||3);}
+    const r=await sampleFn.json(PROMPT(q.file.name)+(text?"\n\nDocument text:\n"+text:"\n\nThe document is attached as image(s)."),opts);
+    const d=/^\d{4}-\d{2}-\d{2}$/;
+    q.data={type:TYPES.includes(r.type)?r.type:"",confidence:r.confidence||"low",number:r.number||"",title:r.title||q.file.name,author:r.author||"",committee:r.committee||"",
+      dateReceived:d.test(r.dateReceived)?r.dateReceived:"",sessionDate:d.test(r.sessionDate)?r.sessionDate:"",status:SCLS[r.status]?r.status:"Received",summary:r.summary||"",halted:r.halted===true,haltReason:r.haltReason||""};
+    q.state="done";q.include=!!q.data.type;
+  }catch(e){q.state="error";q.err=(e&&e.message)||"Analysis failed.";if(e&&e.code==="not_granted")q.err="Permission to use AI was declined.";}
+  renderAI();
+}
+function renderAI(){
+  $("aiList").innerHTML=queue.map((q,i)=>{
+    const d=q.data,head=`<h4><input type="checkbox" data-i="${i}" data-inc ${q.include?"checked":""} ${q.state==="done"?"":"disabled"} style="width:auto"> 📎 ${esc(q.file.name)}`;
+    if(q.state==="pending")return `<div class="card">${head} <span class="mute">Ready</span></h4></div>`;
+    if(q.state==="reading")return `<div class="card">${head} <span class="mute">Reading &amp; classifying…</span></h4></div>`;
+    if(q.state==="error")return `<div class="card">${head} <span class="pill p-bad">Error</span></h4><div class="mute">${esc(q.err)}</div></div>`;
+    const f=(k,l,c="")=>`<div class="${c}"><label>${l}</label><input data-i="${i}" data-f="${k}" value="${esc(d[k])}"></div>`;
+    return `<div class="card">${head} <span class="pill p-${d.confidence==="high"?"ok":d.confidence==="medium"?"pend":"bad"}">${esc(d.confidence)} confidence</span></h4>
+      <div class="mute" style="margin-bottom:8px">${esc(d.summary)}</div>
+      <div class="grid"><div><label>Measure type</label><select data-i="${i}" data-f="type"><option value="">— choose type —</option>${TYPES.map(t=>`<option ${t===d.type?"selected":""}>${esc(t)}</option>`).join("")}</select></div>
+      ${f("number","Measure No.")}<div><label>Status</label><select data-i="${i}" data-f="status">${STATUS.map(s=>`<option ${s[0]===d.status?"selected":""}>${esc(s[0])}</option>`).join("")}</select></div>
+      ${f("title","Title","full")}${f("author","Author / sender")}${f("committee","Committee name")}
+      <div><label>Date started / filed</label><input type="date" data-i="${i}" data-f="dateReceived" value="${esc(d.dateReceived)}"></div>
+      <div><label>Halt / continue</label><button data-i="${i}" data-halt style="width:100%">${d.halted?"▶ Continue this measure":"⏸ Halt this measure"}</button></div>${d.halted?f("haltReason","Reason for halting","full"):""}</div></div>`;
+  }).join("");
+  const done=queue.filter(q=>q.state==="done").length;
+  $("aiAdd").style.display=done?"":"none";
+  $("aiRun").style.display=queue.some(q=>q.state==="pending")?"":"none";
+}
+$("aiBtn").onclick=()=>{$("ov2").classList.add("on");renderAI();};
+$("aiClose").onclick=()=>$("ov2").classList.remove("on");
+$("files").onchange=e=>{queue.push(...[...e.target.files].map(file=>({file,state:"pending",include:false})));e.target.value="";renderAI();};
+$("aiRun").onclick=async()=>{$("aiRun").disabled=true;for(const q of queue.filter(q=>q.state==="pending"))await analyze(q);$("aiRun").disabled=false;renderAI();};
+$("aiList").addEventListener("click",e=>{const b=e.target.closest("[data-halt]");if(b){const q=queue[b.dataset.i];q.data.halted=!q.data.halted;renderAI();}});
+$("aiList").addEventListener("input",e=>{const t=e.target,i=t.dataset.i;if(i==null)return;
+  if("inc" in t.dataset)queue[i].include=t.checked;else if(t.dataset.f){queue[i].data[t.dataset.f]=t.value;if(t.dataset.f==="type"){queue[i].include=!!t.value;renderAI();}}});
+$("aiAdd").onclick=async()=>{
+  const sel=queue.filter(q=>q.state==="done"&&q.include&&q.data.type); if(!sel.length){toast("Tick at least one file with a chosen type.");return;}
+  let n=0,noFile=0;
+  for(const q of sel){const d=q.data;
+    try{let fid="",fname="";
+      if(assetsFn){try{const u=await assetsFn.upload(q.file);fid=u.id;fname=q.file.name;}catch(e){noFile++;}}else noFile++;
+      const dt=today(),hist=[{date:dt,status:d.status,note:"Imported by AI from "+q.file.name}];
+      if(d.halted)hist.push({date:dt,status:"On hold",note:d.haltReason?"Halted: "+d.haltReason:"Halted"});
+      await persist({id:null,type:d.type,number:d.number,title:d.title,author:d.author,committee:d.committee,dateReceived:d.dateReceived||dt,sessionDate:d.sessionDate,
+      status:d.status,remarks:d.summary,sourceFile:q.file.name,fileId:fid,fileName:fname,halted:!!d.halted,haltReason:d.halted?(d.haltReason||""):"",haltDate:d.halted?dt:"",statusBeforeHalt:d.halted?d.status:"",history:hist});n++;q.state="added";}
+    catch(e){toast("Could not save: "+((e&&e.message)||"no permission to edit."));break;}}
+  queue=queue.filter(q=>q.state!=="added");renderAI();toast(n+" record"+(n===1?"":"s")+" added."+(noFile?" "+noFile+" original file(s) could not be attached (unsupported type or no permission).":""));
+  if(!queue.length)$("ov2").classList.remove("on");
+};
+
+/* ---------- Calendar / schedule ---------- */
+const CATS={"Session":"#0a66c2","Meeting":"#7a3fbf","Site Visit":"#057642","Event":"#c2570c","Public Hearing":"#b3243b"};
+let events=[],ecol=null,cm=new Date(),catOff=new Set(),editEv=null,delEvArm=false;cm.setDate(1);
+function loadEv(){try{return JSON.parse(localStorage.getItem("sbm_events")||"[]")}catch(e){return[]}}
+function saveEv(){try{localStorage.setItem("sbm_events",JSON.stringify(events))}catch(e){}}
+async function persistEv(r){
+  if(ecol){const {id,...d}=r; if(id)await ecol.doc(id).set(d); else await ecol.add(d);}
+  else{if(r.id)events=events.map(x=>x.id===r.id?r:x);else events.push({...r,id:"e"+Date.now()});saveEv();renderCal();}
+}
+async function removeEv(id){if(ecol)await ecol.doc(id).delete();else{events=events.filter(x=>x.id!==id);saveEv();renderCal();}}
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const tm=t=>{if(!t)return"";const[h,m]=t.split(":");return((+h)%12||12)+":"+m+(+h<12?" AM":" PM")};
+const evSort=(a,b)=>((a.date||"")+(a.start||"")).localeCompare((b.date||"")+(b.start||""));
+function renderCal(){
+  const y=cm.getFullYear(),m=cm.getMonth(),t=today();
+  $("calTitle").textContent=cm.toLocaleDateString("en-PH",{month:"long",year:"numeric"});
+  $("calLegend").innerHTML=Object.entries(CATS).map(([c,cc])=>`<button class="chip ${catOff.has(c)?"off":""}" data-c="${esc(c)}"><span class="dot" style="background:${cc}"></span>${esc(c)}</button>`).join("");
+  const vis=events.filter(e=>!catOff.has(e.category)),start=new Date(y,m,1-new Date(y,m,1).getDay());
+  let h=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="dow">${d}</div>`).join("");
+  for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=ymd(d),ev=vis.filter(e=>e.date===k).sort(evSort);
+    h+=`<div class="day ${d.getMonth()!==m?"oth":""} ${k===t?"tod":""}" data-d="${k}"><span class="dn">${d.getDate()}</span>${ev.slice(0,3).map(e=>`<div class="ev" data-ev="${esc(e.id)}" style="background:${CATS[e.category]||"#666"}" title="${esc(e.title)}">${e.start?tm(e.start).replace(" ","").toLowerCase()+" ":""}${esc(e.title)}</div>`).join("")}${ev.length>3?`<div class="more">+${ev.length-3} more</div>`:""}</div>`;}
+  $("calGrid").innerHTML=h;
+  const line=e=>{const dt=new Date(e.date+"T00:00:00"),r=items.find(i=>i.id===e.recordId);
+    return `<div class="ag" data-ev="${esc(e.id)}"><div class="agd"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString("en-PH",{month:"short"})}</span></div><div><div class="pt">${esc(e.title)}</div>
+    <div class="ps"><span class="dot" style="background:${CATS[e.category]||"#666"}"></span>${esc(e.category)}${e.start?" · "+tm(e.start)+(e.end?" – "+tm(e.end):""):""}</div>
+    ${e.venue?`<div class="ps">📍 ${esc(e.venue)}</div>`:""}${r?`<div class="ps">🔗 ${esc(r.type)}: ${esc(r.title.slice(0,70))}</div>`:""}${e.notes?`<div class="ps">${esc(e.notes.slice(0,160))}</div>`:""}</div></div>`;};
+  const mk=ymd(new Date(y,m,1)).slice(0,7);
+  $("calAgenda").innerHTML=vis.filter(e=>(e.date||"").startsWith(mk)).sort(evSort).map(line).join("")||'<div class="mute" style="padding:0 14px 14px">Nothing scheduled this month. Click a day to add.</div>';
+  $("upc").innerHTML=events.filter(e=>e.date>=t).sort(evSort).slice(0,5).map(e=>`<div class="rc" data-ev="${esc(e.id)}"><b>${esc(e.title)}</b><div class="mute"><span class="dot" style="background:${CATS[e.category]||"#666"}"></span>${esc(e.category)} · ${fmt(e.date)}${e.start?" · "+tm(e.start):""}${e.venue?"<br>📍 "+esc(e.venue):""}</div></div>`).join("")||'<div class="mute" style="padding:0 14px 8px">Nothing scheduled yet.</div>';
+}
+function setView(v){$("docsView").style.display=v==="docs"?"":"none";$("calView").style.display=v==="cal"?"":"none";
+  $("navBtn").classList.toggle("on",v==="docs");$("calBtn").classList.toggle("on",v==="cal");if(v==="cal")renderCal();}
+function openEv(id,date){
+  editEv=id?events.find(x=>x.id===id):null;delEvArm=false;const x=editEv||{};
+  $("et").textContent=editEv?"Edit Schedule":"Add Schedule";
+  $("eTitle").value=x.title||"";$("eDate").value=x.date||date||today();$("eStart").value=x.start||"";$("eEnd").value=x.end||"";$("eVenue").value=x.venue||"";$("eNotes").value=x.notes||"";
+  $("eCat").innerHTML=Object.keys(CATS).map(c=>`<option ${c===(x.category||"Session")?"selected":""}>${esc(c)}</option>`).join("");
+  $("eRec").innerHTML='<option value="">— none —</option>'+items.map(r=>`<option value="${esc(r.id)}" ${r.id===x.recordId?"selected":""}>${esc(r.type)} ${esc(r.number||"")} – ${esc((r.title||"").slice(0,60))}</option>`).join("");
+  $("eDel").style.display=editEv?"":"none";$("eDel").textContent="Delete";$("ov3").classList.add("on");
+}
+$("calBtn").onclick=()=>setView("cal");
+$("cClose").onclick=()=>setView("docs");
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.querySelector(".ov.on")&&$("calView").style.display!=="none")setView("docs");});
+$("cAdd").onclick=()=>openEv(null,null);
+$("cPrev").onclick=()=>{cm.setMonth(cm.getMonth()-1);renderCal();};$("cNext").onclick=()=>{cm.setMonth(cm.getMonth()+1);renderCal();};
+$("cToday").onclick=()=>{cm=new Date();cm.setDate(1);renderCal();};
+$("calLegend").onclick=e=>{const b=e.target.closest("[data-c]");if(b){catOff.has(b.dataset.c)?catOff.delete(b.dataset.c):catOff.add(b.dataset.c);renderCal();}};
+$("calView").addEventListener("click",e=>{const ev=e.target.closest("[data-ev]");if(ev){openEv(ev.dataset.ev);return;}const d=e.target.closest("[data-d]");if(d)openEv(null,d.dataset.d);});
+$("upc").onclick=e=>{const ev=e.target.closest("[data-ev]");if(ev)openEv(ev.dataset.ev);};
+$("eCancel").onclick=()=>$("ov3").classList.remove("on");
+$("eSave").onclick=async()=>{
+  const title=$("eTitle").value.trim(),date=$("eDate").value; if(!title||!date){toast("Please enter a title and a date.");return;}
+  try{await persistEv({id:editEv?editEv.id:null,title,category:$("eCat").value,date,start:$("eStart").value,end:$("eEnd").value,venue:$("eVenue").value.trim(),notes:$("eNotes").value.trim(),recordId:$("eRec").value});
+    $("ov3").classList.remove("on");toast("Schedule saved.");}catch(e){toast("Could not save: "+((e&&e.message)||"no permission to edit."));}
+};
+$("eDel").onclick=async()=>{if(!delEvArm){delEvArm=true;$("eDel").textContent="Sure? Click again";return;}
+  try{await removeEv(editEv.id);$("ov3").classList.remove("on");toast("Deleted.");}catch(e){toast("Could not delete.");}};
+setView("docs");
+
+/* ---------- Halt / continue ---------- */
+let haltId=null;
+function askHalt(id){haltId=id;$("hReason").value="";$("hDate").value=today();$("ov4").classList.add("on");}
+$("hCancel").onclick=()=>$("ov4").classList.remove("on");
+$("hOk").onclick=async()=>{const x=items.find(i=>i.id===haltId);if(!x)return;
+  const reason=$("hReason").value.trim(),date=$("hDate").value||today();
+  try{await persist({...x,halted:true,haltReason:reason,haltDate:date,statusBeforeHalt:x.status,history:[...(x.history||[]),{date,status:"On hold",note:reason?"Halted: "+reason:"Halted"}]});
+    $("ov4").classList.remove("on");toast("Measure put on hold.");}catch(e){toast("Could not save: "+((e&&e.message)||"no permission to edit."));}};
+async function doContinue(id){const x=items.find(i=>i.id===id);if(!x)return;
+  try{await persist({...x,halted:false,haltReason:"",haltDate:"",history:[...(x.history||[]),{date:today(),status:x.status,note:"Continued – resumed from hold"}]});toast("Measure resumed.");}
+  catch(e){toast("Could not save: "+((e&&e.message)||"no permission to edit."));}}
+init();
+</script>
+</body></html>
